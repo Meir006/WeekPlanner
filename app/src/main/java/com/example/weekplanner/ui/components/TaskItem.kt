@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
@@ -23,7 +24,8 @@ fun TaskItem(
     task: Task,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
-    onToggle: () -> Unit
+    onToggle: () -> Unit,
+    onEdit: () -> Unit
 ) {
     Card(
         modifier = modifier.fillMaxWidth()
@@ -41,6 +43,13 @@ fun TaskItem(
                 text = task.name,
                 style = MaterialTheme.typography.bodyLarge,
             )
+
+            IconButton(onClick = onEdit) {
+                Icon(
+                    imageVector = Icons.Default.Edit,
+                    contentDescription = "Edit task"
+                )
+            }
 
             IconButton(onClick = onDelete) {
                 Icon(
