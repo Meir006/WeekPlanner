@@ -1,3 +1,12 @@
 package com.example.weekplanner.data
 
-data class Task(val id: Int, val name: String,  val isCompleted: Boolean, val dayIndex: Int)
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "tasks")
+data class Task(
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,
+    val name: String,
+    val isCompleted: Boolean,
+    val dayIndex: Int
+)
