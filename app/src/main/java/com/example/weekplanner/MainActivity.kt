@@ -4,6 +4,12 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -20,32 +26,41 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            WeekPlannerTheme {
-                val navController = rememberNavController()
-                val viewModel: TaskViewModel = viewModel(factory = TaskViewModel.Factory)
+            val viewModel: TaskViewModel = viewModel(factory = TaskViewModel.Factory)
+            val isDark by viewModel.isDark.collectAsState()
 
-                NavHost(navController = navController, startDestination = "days") {
+            WeekPlannerTheme(darkTheme = isDark, dynamicColor = false) {
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    val navController = rememberNavController()
 
-                    composable("days") {
-                        DaysScreen(
-                            onDayClick = { index ->
-                                navController.navigate("tasks/$index")
-                            }
-                        )
-                    }
+                    NavHost(navController = navController, startDestination = "days") {
 
-                    composable(
-                        route = "tasks/{dayIndex}",
-                        arguments = listOf(
-                            navArgument("dayIndex") { type = NavType.IntType }
-                        )
-                    ) { taskElement ->
-                        val dayIndex = taskElement.arguments?.getInt("dayIndex")?:0
-                        TasksScreen(
-                            dayIndex = dayIndex,
-                            viewModel = viewModel,
-                            onBack = { navController.popBackStack() }
-                        )
+                        composable("days") {
+                            DaysScreen(
+                                isDark = isDark,
+                                onToggleTheme = { viewModel.setDark(it) },
+                                onDayClick = { index ->
+                                    navController.navigate("tasks/$index")
+                                }
+                            )
+                        }
+
+                        composable(
+                            route = "tasks/{dayIndex}",
+                            arguments = listOf(
+                                navArgument("dayIndex") { type = NavType.IntType }
+                            )
+                        ) { taskElement ->
+                            val dayIndex = taskElement.arguments?.getInt("dayIndex") ?: 0
+                            TasksScreen(
+                                dayIndex = dayIndex,
+                                viewModel = viewModel,
+                                onBack = { navController.popBackStack() }
+                            )
+                        }
                     }
                 }
             }
