@@ -1,7 +1,10 @@
 package com.example.weekplanner
 
+import android.content.Context
+import com.example.weekplanner.data.AppDatabase
 import com.example.weekplanner.data.TaskRepository
 
-class AppContainer {
-    val taskRepository = TaskRepository()
+class AppContainer(context: Context) {
+    private val database = AppDatabase.getDatabase(context)
+    val taskRepository = TaskRepository(database.taskDao())
 }
