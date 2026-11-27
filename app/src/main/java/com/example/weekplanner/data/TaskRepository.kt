@@ -1,36 +1,22 @@
 package com.example.weekplanner.data
 
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.Flow
 
-class TaskRepository {
-    private val _tasks = MutableStateFlow(emptyList<Task>());
-    val tasks: StateFlow<List<Task>> = _tasks.asStateFlow()
+class TaskRepository(private val dao: TaskDao) {
+    val tasks: Flow<List<Task>> = dao.getAll()
 
-    private var nextId = 0;
-
-    fun addTask(name: String, dayIndex: Int) {
-        val task = Task(nextId, name, false, dayIndex)
-        nextId++
-        _tasks.value = _tasks.value + task
+    suspend fun addTask(name: String, dayIndex: Int) {
+        dao.insert(Task(name = name, isCompleted = false, dayIndex = dayIndex))
     }
 
-    fun removeTask(task: Task) {
-        _tasks.value = _tasks.value - task;
+    suspend fun removeTask(task: Task) = dao.delete(task)
+
+    suspend fun completedToggle(task: Task) {
+        dao.update(task.copy(isCompleted = !task.isCompleted))
     }
 
-    fun completedToggle(task: Task) {
-        _tasks.value = _tasks.value.map {
-            if (it.id == task.id) {
-                it.copy(isCompleted = !it.isCompleted)
-            } else {
-                it
-            }
-        }
+    suspend fun renameTask(task: Task, newName: String) {
+        dao.update(task.copy(name = newName))
     }
 }
-
-
-
 
