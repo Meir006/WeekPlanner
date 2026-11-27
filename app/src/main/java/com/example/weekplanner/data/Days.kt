@@ -1,5 +1,7 @@
 package com.example.weekplanner.data
 
+import java.util.Calendar
+
 val weekDays = listOf(
     "Monday",
     "Tuesday",
@@ -9,3 +11,5 @@ val weekDays = listOf(
     "Saturday",
     "Sunday"
 )
+
+fun todayIndex(): Int = (Calendar.getInstance().get(Calendar.DAY_OF_WEEK) + 5) % 7

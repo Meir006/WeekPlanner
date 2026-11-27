@@ -3,9 +3,11 @@ package com.example.weekplanner.ui.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.weekplanner.data.todayIndex
 import com.example.weekplanner.data.weekDays
 import com.example.weekplanner.ui.components.DayItem
 
@@ -15,21 +17,35 @@ fun DaysScreen(
     onToggleTheme: (Boolean) -> Unit,
     onDayClick: (Int) -> Unit
 ) {
+    val today = remember { todayIndex() }
+
     Column(modifier = Modifier.statusBarsPadding().padding(16.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text("Week Planner", style = MaterialTheme.typography.headlineMedium)
-            Switch(checked = isDark, onCheckedChange = onToggleTheme)
+            Text(
+                text = "Week Planner",
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = if (isDark) "Dark" else "Light",
+                    style = MaterialTheme.typography.labelLarge,
+                    modifier = Modifier.padding(end = 8.dp)
+                )
+                Switch(checked = isDark, onCheckedChange = onToggleTheme)
+            }
         }
 
         weekDays.forEachIndexed { index, day ->
             DayItem(
                 dayName = day,
                 onClick = { onDayClick(index) },
-                modifier = Modifier.padding(top = 8.dp)
+                modifier = Modifier.padding(top = 8.dp),
+                isToday = index == today
             )
         }
     }
