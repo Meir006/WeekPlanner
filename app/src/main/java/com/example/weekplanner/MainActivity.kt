@@ -22,7 +22,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             WeekPlannerTheme {
                 val navController = rememberNavController()
-                val viewModel: TaskViewModel = viewModel()
+                val viewModel: TaskViewModel = viewModel(factory = TaskViewModel.Factory)
 
                 NavHost(navController = navController, startDestination = "days") {
 
