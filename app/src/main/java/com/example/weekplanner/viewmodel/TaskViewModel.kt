@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.weekplanner.WeekPlannerApp
+import com.example.weekplanner.data.SettingsRepository
 import com.example.weekplanner.data.Task
 import com.example.weekplanner.data.TaskRepository
 import kotlinx.coroutines.flow.SharingStarted
@@ -15,11 +16,19 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class TaskViewModel(
-    private val repository: TaskRepository
+    private val repository: TaskRepository,
+    private val settings: SettingsRepository
 ) : ViewModel() {
 
     val tasks: StateFlow<List<Task>> = repository.tasks
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    val isDark: StateFlow<Boolean> = settings.isDark
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    fun setDark(value: Boolean) {
+        viewModelScope.launch { settings.setDark(value) }
+    }
 
     fun addTask(dayIndex: Int, name: String) {
         if (name.isNotBlank()) {
@@ -41,13 +50,11 @@ class TaskViewModel(
         }
     }
 
-    // companion object с Factory остаётся как был
-
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val app = this[APPLICATION_KEY] as WeekPlannerApp
-                TaskViewModel(app.container.taskRepository)
+                TaskViewModel(app.container.taskRepository, app.container.settingsRepository)
             }
         }
     }
