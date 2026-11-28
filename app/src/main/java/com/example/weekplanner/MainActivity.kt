@@ -17,9 +17,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.weekplanner.ui.screens.DaysScreen
+import com.example.weekplanner.ui.screens.PomodoroScreen
 import com.example.weekplanner.ui.screens.TasksScreen
 import com.example.weekplanner.ui.screens.TipsScreen
 import com.example.weekplanner.ui.theme.WeekPlannerTheme
+import com.example.weekplanner.viewmodel.PomodoroViewModel
 import com.example.weekplanner.viewmodel.TaskViewModel
 import com.example.weekplanner.viewmodel.TipsViewModel
 
@@ -30,6 +32,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val viewModel: TaskViewModel = viewModel(factory = TaskViewModel.Factory)
             val tipsViewModel: TipsViewModel = viewModel(factory = TipsViewModel.Factory)
+            val pomodoroViewModel: PomodoroViewModel = viewModel()
             val isDark by viewModel.isDark.collectAsState()
 
             WeekPlannerTheme(darkTheme = isDark, dynamicColor = false) {
@@ -46,6 +49,7 @@ class MainActivity : ComponentActivity() {
                                 isDark = isDark,
                                 onToggleTheme = { viewModel.setDark(it) },
                                 onTipsClick = { navController.navigate("tips") },
+                                onPomodoroClick = { navController.navigate("pomodoro") },
                                 onDayClick = { index -> navController.navigate("tasks/$index") }
                             )
                         }
@@ -53,6 +57,13 @@ class MainActivity : ComponentActivity() {
                         composable("tips") {
                             TipsScreen(
                                 viewModel = tipsViewModel,
+                                onBack = { navController.popBackStack() }
+                            )
+                        }
+
+                        composable("pomodoro") {
+                            PomodoroScreen(
+                                viewModel = pomodoroViewModel,
                                 onBack = { navController.popBackStack() }
                             )
                         }

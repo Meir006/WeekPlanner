@@ -37,7 +37,13 @@ fun TipsScreen(viewModel: TipsViewModel, onBack: () -> Unit) {
 
             else -> LazyColumn {
                 items(state.tips) { tip ->
-                    Card(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                    Card(
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onTertiaryContainer
+                        )
+                    ) {
                         Column(modifier = Modifier.padding(12.dp)) {
                             Text(tip.title, style = MaterialTheme.typography.titleMedium)
                             Text(tip.text, style = MaterialTheme.typography.bodyLarge)

@@ -16,6 +16,7 @@ fun DaysScreen(
     isDark: Boolean,
     onToggleTheme: (Boolean) -> Unit,
     onTipsClick: () -> Unit,
+    onPomodoroClick: () -> Unit,
     onDayClick: (Int) -> Unit
 ) {
     val today = remember { todayIndex() }
@@ -50,11 +51,12 @@ fun DaysScreen(
             )
         }
 
-        Button(
-            onClick = onTipsClick,
-            modifier = Modifier.fillMaxWidth().padding(top = 16.dp)
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text("Tips")
+            Button(onClick = onTipsClick, modifier = Modifier.weight(1f)) { Text("Tips") }
+            Button(onClick = onPomodoroClick, modifier = Modifier.weight(1f)) { Text("Timer") }
         }
     }
 }
