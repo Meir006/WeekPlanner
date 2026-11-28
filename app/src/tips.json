@@ -2,5 +2,6 @@
   {"id": 1, "title": "Plan the night before", "text": "Write tomorrow's tasks in the evening."},
   {"id": 2, "title": "Three main tasks", "text": "Pick at most three important tasks per day."},
   {"id": 3, "title": "Small steps", "text": "Split big tasks into pieces under 30 minutes."},
-  {"id": 4, "title": "Review the week", "text": "On Sunday check what was done and what was not."}
+  {"id": 4, "title": "Review the week", "text": "On Sunday check what was done and what was not."},
+  {"id": 5, "title": "Pomodoro", "text": "25/5 study-rest tech"}
 ]
