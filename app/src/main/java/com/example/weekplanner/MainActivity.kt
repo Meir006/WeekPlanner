@@ -18,8 +18,10 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.weekplanner.ui.screens.DaysScreen
 import com.example.weekplanner.ui.screens.TasksScreen
+import com.example.weekplanner.ui.screens.TipsScreen
 import com.example.weekplanner.ui.theme.WeekPlannerTheme
 import com.example.weekplanner.viewmodel.TaskViewModel
+import com.example.weekplanner.viewmodel.TipsViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,6 +29,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val viewModel: TaskViewModel = viewModel(factory = TaskViewModel.Factory)
+            val tipsViewModel: TipsViewModel = viewModel(factory = TipsViewModel.Factory)
             val isDark by viewModel.isDark.collectAsState()
 
             WeekPlannerTheme(darkTheme = isDark, dynamicColor = false) {
@@ -41,10 +44,16 @@ class MainActivity : ComponentActivity() {
                         composable("days") {
                             DaysScreen(
                                 isDark = isDark,
-                                onToggleTheme = {isChecked -> viewModel.setDark(isChecked) },
-                                onDayClick = { index ->
-                                    navController.navigate("tasks/$index")
-                                }
+                                onToggleTheme = { viewModel.setDark(it) },
+                                onTipsClick = { navController.navigate("tips") },
+                                onDayClick = { index -> navController.navigate("tasks/$index") }
+                            )
+                        }
+
+                        composable("tips") {
+                            TipsScreen(
+                                viewModel = tipsViewModel,
+                                onBack = { navController.popBackStack() }
                             )
                         }
 

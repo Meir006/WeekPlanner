@@ -17,7 +17,7 @@ interface TipsApi {
 
 class TipsRepository {
     private val api = Retrofit.Builder()
-        .baseUrl("https://raw.githubusercontent.com/Meir006/WeekPlanner/main/")
+        .baseUrl("https://raw.githubusercontent.com/Meir006/WeekPlanner/main/app/src/")
         .addConverterFactory(Json.asConverterFactory("application/json".toMediaType()))
         .build()
         .create(TipsApi::class.java)
