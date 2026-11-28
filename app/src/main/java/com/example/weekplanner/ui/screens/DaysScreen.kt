@@ -15,6 +15,7 @@ import com.example.weekplanner.ui.components.DayItem
 fun DaysScreen(
     isDark: Boolean,
     onToggleTheme: (Boolean) -> Unit,
+    onTipsClick: () -> Unit,
     onDayClick: (Int) -> Unit
 ) {
     val today = remember { todayIndex() }
@@ -47,6 +48,13 @@ fun DaysScreen(
                 modifier = Modifier.padding(top = 8.dp),
                 isToday = index == today
             )
+        }
+
+        Button(
+            onClick = onTipsClick,
+            modifier = Modifier.fillMaxWidth().padding(top = 16.dp)
+        ) {
+            Text("Tips")
         }
     }
 }

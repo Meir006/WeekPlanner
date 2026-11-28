@@ -41,7 +41,7 @@ class MainActivity : ComponentActivity() {
                         composable("days") {
                             DaysScreen(
                                 isDark = isDark,
-                                onToggleTheme = { viewModel.setDark(it) },
+                                onToggleTheme = {isChecked -> viewModel.setDark(isChecked) },
                                 onDayClick = { index ->
                                     navController.navigate("tasks/$index")
                                 }
