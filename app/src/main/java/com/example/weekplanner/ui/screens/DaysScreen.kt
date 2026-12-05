@@ -1,6 +1,8 @@
 package com.example.weekplanner.ui.screens
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -17,11 +19,17 @@ fun DaysScreen(
     onToggleTheme: (Boolean) -> Unit,
     onTipsClick: () -> Unit,
     onPomodoroClick: () -> Unit,
+    onSavedClick: () -> Unit,
     onDayClick: (Int) -> Unit
 ) {
     val today = remember { todayIndex() }
 
-    Column(modifier = Modifier.statusBarsPadding().padding(16.dp)) {
+    Column(
+        modifier = Modifier
+            .statusBarsPadding()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp)
+    ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -57,6 +65,7 @@ fun DaysScreen(
         ) {
             Button(onClick = onTipsClick, modifier = Modifier.weight(1f)) { Text("Tips") }
             Button(onClick = onPomodoroClick, modifier = Modifier.weight(1f)) { Text("Timer") }
+            Button(onClick = onSavedClick, modifier = Modifier.weight(1f)) { Text("Saved") }
         }
     }
 }
