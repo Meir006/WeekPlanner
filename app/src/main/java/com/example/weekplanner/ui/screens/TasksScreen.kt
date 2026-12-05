@@ -19,6 +19,8 @@ import com.example.weekplanner.data.weekDays
 import com.example.weekplanner.ui.components.TaskItem
 import com.example.weekplanner.viewmodel.PlanViewModel
 import com.example.weekplanner.viewmodel.TaskViewModel
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 
 @Composable
 fun TasksScreen(
@@ -42,6 +44,12 @@ fun TasksScreen(
     var text by rememberSaveable { mutableStateOf("") }
     var editingTask by remember { mutableStateOf<Task?>(null) }
     var editText by remember { mutableStateOf("") }
+
+    val importDayLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) planViewModel.importDay(dayIndex, uri)
+    }
 
     Column(modifier = Modifier.statusBarsPadding().padding(16.dp)) {
 
@@ -67,10 +75,6 @@ fun TasksScreen(
             ) {
                 Text("Add")
             }
-
-            OutlinedButton(onClick = { planViewModel.savePlan(dayIndex) }) {
-                Text("Save plan")
-            }
         }
 
         LazyColumn {
@@ -84,6 +88,16 @@ fun TasksScreen(
                         editText = task.name
                     }
                 )
+            }
+        }
+
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = { importDayLauncher.launch(arrayOf("*/*")) }) {
+                Text("Import day")
+            }
+
+            OutlinedButton(onClick = { planViewModel.savePlan(dayIndex) }) {
+                Text("Save plan")
             }
         }
     }
