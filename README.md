@@ -2,33 +2,36 @@
 
 ## Description
 
-WeekPlanner is an Android application for planning tasks by day of the week. The user picks a day, sees its tasks, adds new ones, marks them as done and deletes the ones that are no longer needed.
+WeekPlanner is an Android application for planning tasks by day of the week. The user picks a day, sees its tasks, adds, edits, completes and deletes them. A day's plan can be saved as JSON and exported to a file.
 
-The app is built with Kotlin and Jetpack Compose as a group project (Weeks 12–14).
+The app is built with Kotlin and Jetpack Compose as a solo project (Weeks 12-14).
 
 ## Group Member
 
 - Turgunbay Meiirbek
 
-
 ## Main Features
 
-- List of 7 weekdays
+- List of 7 weekdays with the current day highlighted
 - Task screen for the selected day
-- Add a task
-- Delete a task
-- Mark a task as done
-- Task list updates automatically when the state changes
+- Add, edit, delete and mark tasks as done
+- Tasks are stored locally and survive app restarts
+- Save a day's plan as JSON and view saved plans
+- Export a saved plan to a file
+- Productivity tips loaded from a REST API
+- Pomodoro timer
+- Light and dark theme, saved between launches
 
 ## Tech Stack
 
-- Kotlin
-- Jetpack Compose
-- Material 3
+- Kotlin, Coroutines, Flow, StateFlow
+- Jetpack Compose, Material 3
 - Navigation Compose
 - MVVM architecture
-- StateFlow
-
+- Room
+- DataStore
+- Retrofit, kotlinx.serialization
+- Storage Access Framework
 ## Screenshots
 
 ### Days screen
@@ -39,48 +42,60 @@ The app is built with Kotlin and Jetpack Compose as a group project (Weeks 12–
 
 ![Tasks screen](app/src/main/res/drawable/taskscreen.png)
 
+### Saved plans screen
+
+![Saved plans screen](app/src/main/res/drawable/savedscreen.png)
+
+### Tips screen
+
+![Tips screen](app/src/main/res/drawable/tipsscreen.png)
+
+### Timer screen
+
+![Timer screen](app/src/main/res/drawable/timerscreen.png)
+
 ## Architecture
 
-The app follows the **MVVM (Model-View-ViewModel)** pattern. UI, UI logic and data management are separated:
+The app follows the **MVVM (Model-View-ViewModel)** pattern.
 
-- **Model (`data/`)**: `Task` data class, `Days` list of weekdays and `TaskRepository`, which stores and manages the task list.
-- **ViewModel (`viewmodel/`)**: `TaskViewModel` handles user actions (add, delete, mark as done) and exposes the UI state to the screens.
-- **View (`ui/`)**: Composable screens and reusable components that only display the state and send user events to the ViewModel.
+- **Model (`data/`)**: `Task` entity, Room database and DAO, and repositories for tasks, saved plans, settings and tips.
+- **ViewModel (`viewmodel/`)**: handles user actions and exposes UI state to the screens.
+- **View (`ui/`)**: composable screens and reusable components that display state and send events to the ViewModels.
+
+Repositories are created in `AppContainer`.
 
 ### State Management
 
-UI state is held in the ViewModel using **StateFlow** and collected in Composables with `collectAsState()`. When the state changes, the UI is recomposed automatically. The ViewModel is shared between screens, so tasks are not lost when navigating.
+UI state is held in ViewModels using **StateFlow** and collected in composables with `collectAsState()`. When the state changes, the UI is recomposed automatically.
 
-## UI
+### Data Storage
 
-- All UI is built with Jetpack Compose and Material 3.
-- Reusable Composable functions (in `ui/components/`) are used to avoid duplicated code.
-- Interactive components: buttons, text field for a new task, checkbox for completion, delete button.
-- Consistent theme (colors, typography) is defined in `ui/theme/`.
+- **Room**: tasks
+- **DataStore**: theme setting
+- **Internal storage**: saved plans as JSON files
+- **Storage Access Framework**: export to a location chosen by the user
 
 ## Navigation
 
-Navigation is implemented with **Navigation Compose**. The app has two screens:
+Navigation is implemented with **Navigation Compose**.
 
-- `DaysScreen`: shows all 7 days of the week.
-- `TasksScreen`: shows tasks of the selected day.
+- `DaysScreen`: all 7 days of the week
+- `TasksScreen`: tasks of the selected day
+- `SavedPlansScreen`: saved plans and export
+- `TipsScreen`: productivity tips
+- `PomodoroScreen`: timer
 
-Details:
-
-- **Argument passing:** the selected day is passed from `DaysScreen` to `TasksScreen` as a navigation argument.
-- **Back navigation:** the user returns to the days list with the system Back button.
+The selected day is passed to `TasksScreen` as a navigation argument. The user returns with the Back button.
 
 ## Project Structure
 
 ```
 WeekPlanner/
 ├── MainActivity.kt
+├── AppContainer.kt
+├── WeekPlannerApp.kt
 ├── data/
-│   ├── Days.kt
-│   ├── Task.kt
-│   └── TaskRepository.kt
 ├── viewmodel/
-│   └── TaskViewModel.kt
 └── ui/
     ├── screens/
     ├── components/
@@ -96,6 +111,10 @@ WeekPlanner/
 
 ## Limitations
 
-- Tasks are stored in memory only, so they are lost when the app is closed.
-- No editing of existing tasks.
 - No notifications or reminders.
+- Tips require an internet connection.
+- Saving a plan again overwrites the previous file for that day.
+
+## AI Assistance
+
+Claude was used for code review, and it wrote the code of the saved plans feature.
