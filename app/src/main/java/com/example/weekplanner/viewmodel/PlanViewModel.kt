@@ -67,6 +67,11 @@ class PlanViewModel(private val repository: PlanRepository) : ViewModel() {
         }
     }
 
+    fun importDay(dayIndex: Int, uri: Uri) = safeLaunch("Import failed") {
+        val count = repository.importDay(dayIndex, uri)
+        showMessage("Imported tasks: $count")
+    }
+
     companion object {
         val Factory = viewModelFactory {
             initializer {
