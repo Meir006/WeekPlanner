@@ -14,7 +14,6 @@ class PlanRepository(private val context: Context, private val dao: TaskDao) {
 
     private fun fileName(dayIndex: Int) = "plan_${weekDays[dayIndex].lowercase()}.json"
 
-    // false, если в этом дне нет задач
     suspend fun savePlan(dayIndex: Int): Boolean = withContext(Dispatchers.IO) {
         val tasks = dao.getByDay(dayIndex)
         if (tasks.isEmpty()) return@withContext false
@@ -22,7 +21,6 @@ class PlanRepository(private val context: Context, private val dao: TaskDao) {
         true
     }
 
-    // имена сохранённых планов в порядке дней недели
     suspend fun listPlans(): List<String> = withContext(Dispatchers.IO) {
         weekDays.indices
             .map { fileName(it) }
@@ -38,5 +36,14 @@ class PlanRepository(private val context: Context, private val dao: TaskDao) {
         val stream = context.contentResolver.openOutputStream(uri, "wt")
             ?: throw IOException("Cannot open file")
         stream.use { it.write(text.toByteArray()) }
+    }
+
+    suspend fun importDay(dayIndex: Int, uri: Uri): Int = withContext(Dispatchers.IO) {
+        val stream = context.contentResolver.openInputStream(uri)
+            ?: throw IOException("Cannot open file")
+        val text = stream.bufferedReader().use { it.readText() }
+        val tasks = Json.decodeFromString<List<Task>>(text)
+        tasks.forEach { dao.insert(it.copy(id = 0, dayIndex = dayIndex)) }
+        tasks.size
     }
 }
