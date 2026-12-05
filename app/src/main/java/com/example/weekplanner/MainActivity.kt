@@ -18,9 +18,11 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.weekplanner.ui.screens.DaysScreen
 import com.example.weekplanner.ui.screens.PomodoroScreen
+import com.example.weekplanner.ui.screens.SavedPlansScreen
 import com.example.weekplanner.ui.screens.TasksScreen
 import com.example.weekplanner.ui.screens.TipsScreen
 import com.example.weekplanner.ui.theme.WeekPlannerTheme
+import com.example.weekplanner.viewmodel.PlanViewModel
 import com.example.weekplanner.viewmodel.PomodoroViewModel
 import com.example.weekplanner.viewmodel.TaskViewModel
 import com.example.weekplanner.viewmodel.TipsViewModel
@@ -33,6 +35,7 @@ class MainActivity : ComponentActivity() {
             val viewModel: TaskViewModel = viewModel(factory = TaskViewModel.Factory)
             val tipsViewModel: TipsViewModel = viewModel(factory = TipsViewModel.Factory)
             val pomodoroViewModel: PomodoroViewModel = viewModel()
+            val planViewModel: PlanViewModel = viewModel(factory = PlanViewModel.Factory)
             val isDark by viewModel.isDark.collectAsState()
 
             WeekPlannerTheme(darkTheme = isDark, dynamicColor = false) {
@@ -50,7 +53,15 @@ class MainActivity : ComponentActivity() {
                                 onToggleTheme = { viewModel.setDark(it) },
                                 onTipsClick = { navController.navigate("tips") },
                                 onPomodoroClick = { navController.navigate("pomodoro") },
+                                onSavedClick = { navController.navigate("saved") },
                                 onDayClick = { index -> navController.navigate("tasks/$index") }
+                            )
+                        }
+
+                        composable("saved") {
+                            SavedPlansScreen(
+                                viewModel = planViewModel,
+                                onBack = { navController.popBackStack() }
                             )
                         }
 
@@ -78,6 +89,7 @@ class MainActivity : ComponentActivity() {
                             TasksScreen(
                                 dayIndex = dayIndex,
                                 viewModel = viewModel,
+                                planViewModel = planViewModel,
                                 onBack = { navController.popBackStack() }
                             )
                         }
