@@ -12,6 +12,9 @@ interface TaskDao {
     @Query("SELECT * FROM tasks ORDER BY id")
     fun getAll(): Flow<List<Task>>
 
+    @Query("SELECT * FROM tasks WHERE dayIndex = :dayIndex ORDER BY id")
+    suspend fun getByDay(dayIndex: Int): List<Task>
+
     @Insert
     suspend fun insert(task: Task)
 

@@ -47,7 +47,6 @@ class PomodoroViewModel : ViewModel() {
         timerJob?.cancel()
         _state.value = PomodoroState(sessions = _state.value.sessions)
     }
-
     private fun finishPeriod() {
         val current = _state.value
         _state.value = if (current.isWork) {
